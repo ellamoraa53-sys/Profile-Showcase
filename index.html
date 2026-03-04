@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ella Moraa Kombo — Account Management Executive & Affiliate Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #08090d;
+    --gold:   #c9a84c;
+    --gold-l: #e8c97a;
+    --cream:  #f5f0e8;
+    --white:  #ffffff;
+    --muted:  #6b7280;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(8,9,13,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  /* Diagonal split background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(160deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  /* Dot grid */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(201,168,76,0.12) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, black, transparent);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left {}
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 50px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-role {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-bio {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-bio strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(201,168,76,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.15);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Hero right: stats card */
+  .hero-right {
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stats-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.1), transparent 70%);
+  }
+
+  .stats-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+
+  .stat-item {}
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-value span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.4;
+  }
+
+  .stats-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 28px;
+  }
+
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .etag {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    padding: 5px 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .etag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── SECTION COMMONS ── */
+  section {
+    padding: 100px 60px;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-left {}
+
+  .about-text {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+  }
+
+  .about-text strong { color: var(--white); font-weight: 600; }
+
+  .about-highlight {
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    margin: 28px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .about-right {}
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .pillar:hover { border-color: var(--border); }
+
+  .pillar-icon {
+    width: 44px; height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .pillar-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .pillar-text p {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── SERVICES ── */
+  #services {}
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 24px;
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: var(--border);
+    transform: translateY(-4px);
+    background: rgba(201,168,76,0.04);
+  }
+
+  .service-card.featured {
+    border-color: var(--border);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 16px; right: 24px;
+    line-height: 1;
+  }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-list li {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .service-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  /* ── AFFILIATE PARTNERS ── */
+  #partners {
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .partners-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .cat-card:hover {
+    border-color: var(--border);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .cat-card .cat-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+
+  .cat-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .cat-card p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .partner-cta-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.04));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .partner-cta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .partner-cta-box p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+
+  /* ── FEATURED TOOL ── */
+  #featured {
+    padding: 100px 60px;
+  }
+
+  .featured-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .featured-left .feat-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .featured-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .featured-left h2 em { font-style: italic; color: var(--gold); }
+
+  .featured-left p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .feat-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .feat-benefit {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .feat-benefit::before {
+    content: '✓';
+    width: 22px; height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .featured-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .feat-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .feat-stat .fs-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 90px;
+  }
+
+  .feat-stat .fs-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 100px 60px;
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .contact-left h2 em { font-style: italic; color: var(--gold); }
+
+  .contact-left p {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .contact-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-opt {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-opt:hover {
+    border-color: var(--border);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .contact-opt .co-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(201,168,76,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-opt .co-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .contact-opt .co-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .contact-right {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px;
+  }
+
+  .contact-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .contact-right .form-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .open-to {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .open-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .open-item .oi-dot {
+    width: 8px; height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 5px;
+  }
+
+  .open-item p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .open-item p strong {
+    color: var(--white);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, #featured, #contact { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-inner, .about-grid, .partners-intro,
+    .contact-inner, .featured-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .categories-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .services-grid, .categories-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">EMK.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#partners">Partnerships</a></li>
+    <li><a href="#featured">Featured Tool</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/ella-moraa" target="_blank" class="nav-cta">Let's Connect</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Available for Partnerships</div>
+      <h1 class="hero-name">Ella <em>Moraa</em><br>Kombo.</h1>
+      <div class="hero-role">Account Management Executive &nbsp;·&nbsp; Affiliate Partner</div>
+      <p class="hero-bio">
+        I help businesses <strong>grow strategically</strong> — through enterprise account management, trusted technology advisory, and curated affiliate partnerships with best-in-class marketing and SaaS platforms.
+      </p>
+      <div class="hero-btns">
+        <a href="mailto:ellamoraa53@gmail.com" class="btn-primary">Partner With Me</a>
+        <a href="#services" class="btn-secondary">View Services</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stats-card">
+        <div class="stats-card-label">Track Record</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">80<span>%+</span></div>
+            <div class="stat-label">Client retention rate across portfolio</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">10<span>%+</span></div>
+            <div class="stat-label">YoY revenue expansion per account</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">$<span>MM</span></div>
+            <div class="stat-label">Multi-million portfolio managed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">5<span>+</span></div>
+            <div class="stat-label">Active affiliate & brand partnerships</div>
+          </div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="expertise-tags">
+          <div class="etag">Insure-tech</div>
+          <div class="etag">CRM & Automation</div>
+          <div class="etag">SaaS Advisory</div>
+          <div class="etag">Revenue Growth</div>
+          <div class="etag">Affiliate Marketing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-eyebrow">About</div>
+        <h2 class="section-title">Strategic Advisor.<br><em>Trusted Partner.</em></h2>
+        <p class="about-text">
+          As a dedicated Account Management Executive, my core mission is to transform key client relationships from <strong>transactional partnerships into long-term strategic assets</strong>.
+        </p>
+        <div class="about-highlight">
+          "I specialise in maximising customer lifetime value by embedding myself as a trusted advisor — and delivering outcomes that last."
+        </div>
+        <p class="about-text">
+          With a proven track record in the <strong>Insure-tech space</strong>, I consistently deliver 80%+ retention rates and 10%+ year-over-year revenue expansion. I excel at navigating complex organisational structures and negotiating enterprise-level agreements.
+        </p>
+        <p class="about-text">
+          Beyond my executive role, I operate as an <strong>independent Marketing & Technology Affiliate Partner</strong> — connecting business owners and agencies with platforms that deliver genuine, measurable value.
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🎯</div>
+            <div class="pillar-text">
+              <h4>Enterprise Account Management</h4>
+              <p>Managing multi-million dollar portfolios with a focus on CLV, QBRs, and strategic expansion across complex organisations.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔧</div>
+            <div class="pillar-text">
+              <h4>Marketing Technology Advisory</h4>
+              <p>Independent, vendor-neutral guidance on marketing stack consolidation — helping businesses reduce costs and scale efficiently.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <div class="pillar-text">
+              <h4>Affiliate & Brand Partnerships</h4>
+              <p>Credible, consultative advocacy for best-in-class SaaS and marketing platforms — driving qualified referrals through trusted relationships.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📈</div>
+            <div class="pillar-text">
+              <h4>Revenue Growth Strategy</h4>
+              <p>Identifying upsell, cross-sell, and expansion opportunities within existing accounts to drive sustained, compounding revenue growth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">Services</div>
+    <h2 class="section-title">What I <em>Offer</em></h2>
+    <p class="section-sub">From strategic account advisory to marketing technology consultations — here is how I can add value to your business or partnership.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">📊</span>
+        <h3>Marketing Tool Consultation</h3>
+        <p>A structured advisory session to evaluate your current marketing technology stack, identify inefficiencies, and deliver a tailored consolidation strategy.</p>
+        <ul class="service-list">
+          <li>Full audit of existing tools & monthly spend</li>
+          <li>Personalised technology roadmap</li>
+          <li>Platform fit assessment & recommendation</li>
+          <li>Actionable next steps you can implement immediately</li>
+        </ul>
+      </div>
+      <div class="service-card featured">
+        <div class="service-num">02</div>
+        <span class="service-icon">⚡</span>
+        <h3>Business Automation Advisory</h3>
+        <p>Map your existing workflows, identify automation opportunities, and design a practical implementation plan that reduces costs and scales your operations.</p>
+        <ul class="service-list">
+          <li>Workflow analysis & automation mapping</li>
+          <li>CRM pipeline design & lead strategy</li>
+          <li>Email, SMS & follow-up automation blueprints</li>
+          <li>Step-by-step implementation guidance</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">🌐</span>
+        <h3>Affiliate & Brand Partnerships</h3>
+        <p>Open to referral and affiliate partnerships with SaaS, marketing technology, and business productivity brands seeking credible, commercially-minded advocacy.</p>
+        <ul class="service-list">
+          <li>Qualified lead generation for partner brands</li>
+          <li>Content creation & professional network reach</li>
+          <li>Consultative, trust-based referral conversions</li>
+          <li>Long-term brand ambassador relationships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATE PARTNERS -->
+<section id="partners">
+  <div class="section-inner">
+    <div class="partners-intro">
+      <div>
+        <div class="section-eyebrow">Partnerships</div>
+        <h2 class="section-title">Brands I <em>Partner</em> With</h2>
+        <p class="section-sub" style="margin-bottom:0">I partner exclusively with platforms and tools I have personally evaluated and believe deliver genuine, quantifiable value. My recommendations are consultative — not transactional.</p>
+      </div>
+      <div>
+        <p style="font-size:15px; font-weight:300; color:rgba(255,255,255,0.5); line-height:1.85;">
+          With a background managing enterprise-level accounts and advising businesses on operational efficiency, I bring <strong style="color:#fff">commercial credibility</strong> and a highly engaged professional network to every brand partnership I enter.
+          <br><br>
+          I am currently partnered across the following categories — and actively seeking new partnerships with platforms that solve real problems for businesses.
+        </p>
+      </div>
+    </div>
+
+    <div class="categories-grid">
+      <div class="cat-card">
+        <span class="cat-icon">🔁</span>
+        <h4>CRM & Marketing Automation</h4>
+        <p>All-in-one platforms that consolidate client management, email, SMS and automation workflows</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🚀</span>
+        <h4>Funnel & Lead Generation</h4>
+        <p>Tools that convert traffic into qualified leads through optimised landing pages and sales funnels</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">📦</span>
+        <h4>Business Productivity & SaaS</h4>
+        <p>Software that streamlines operations, reduces overhead, and scales business efficiency</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🛒</span>
+        <h4>E-commerce & Monetisation</h4>
+        <p>Platforms enabling digital product sales, membership sites, and online revenue generation</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">📬</span>
+        <h4>Email & SMS Marketing</h4>
+        <p>Omnichannel communication platforms for campaigns, sequences, and customer engagement</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">📅</span>
+        <h4>Booking & Client Management</h4>
+        <p>Scheduling, onboarding, and intake automation for service businesses and agencies</p>
+      </div>
+    </div>
+
+    <div class="partner-cta-box">
+      <h3>Are you a brand looking for a<br><em style="font-style:italic; color:var(--gold)">credible affiliate partner?</em></h3>
+      <p>I bring commercial expertise, professional credibility, and an engaged network of business owners and decision-makers. Let's explore whether we are a good fit.</p>
+      <a href="https://www.linkedin.com/in/ella-moraa" target="_blank" class="btn-primary">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED TOOL -->
+<section id="featured">
+  <div class="featured-inner">
+    <div class="featured-left">
+      <div class="feat-eyebrow">Currently Featured Partner</div>
+      <h2>The One Tool That <em>Replaces</em> Them All</h2>
+      <p>After evaluating dozens of platforms, GoHighLevel stands out as the most comprehensive all-in-one solution for agencies and growing businesses — replacing up to 7 separate tools with a single, cost-effective platform.</p>
+      <div class="feat-benefits">
+        <div class="feat-benefit">Full CRM & sales pipeline management</div>
+        <div class="feat-benefit">Email & SMS marketing automation</div>
+        <div class="feat-benefit">Funnel & website builder included</div>
+        <div class="feat-benefit">Booking, calendars & client intake</div>
+        <div class="feat-benefit">Workflow & business automation</div>
+        <div class="feat-benefit">White-label ready for agencies</div>
+      </div>
+      <a href="https://www.gohighlevel.com/?fp_ref=p4y2c" target="_blank" class="btn-primary">Request Free Trial Access →</a>
+    </div>
+    <div class="featured-right">
+      <div class="feat-stat">
+        <div class="fs-value">$300<span style="font-size:22px; color:rgba(201,168,76,0.6)">+</span></div>
+        <div class="fs-label">Average monthly savings when businesses consolidate to GoHighLevel</div>
+      </div>
+      <div class="feat-stat">
+        <div class="fs-value">7</div>
+        <div class="fs-label">Separate tools GoHighLevel replaces in one unified dashboard</div>
+      </div>
+      <div class="feat-stat">
+        <div class="fs-value">14</div>
+        <div class="fs-label">Day free trial — no credit card required to get started</div>
+      </div>
+      <div class="feat-stat">
+        <div class="fs-value">60<span style="font-size:22px; color:rgba(201,168,76,0.6)">K+</span></div>
+        <div class="fs-label">Businesses worldwide already using GoHighLevel to scale their operations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <h2>Let's Build<br>Something <em>Together.</em></h2>
+      <p>Whether you are a brand exploring affiliate partnerships, a business seeking technology advisory, or a professional looking to connect — I welcome the conversation.</p>
+      <div class="contact-options">
+        <a href="https://www.linkedin.com/in/ella-moraa" target="_blank" class="contact-opt">
+          <div class="co-icon">💼</div>
+          <div class="co-text">
+            <h4>Connect on LinkedIn</h4>
+            <p>linkedin.com/in/ella-moraa</p>
+          </div>
+        </a>
+        <a href="mailto:ellamoraa53@gmail.com" class="contact-opt">
+          <div class="co-icon">✉️</div>
+          <div class="co-text">
+            <h4>Send an Email</h4>
+            <p>ellamoraa53@gmail.com — I respond within 24 hours</p>
+          </div>
+        </a>
+        <a href="https://www.gohighlevel.com/?fp_ref=p4y2c" target="_blank" class="contact-opt">
+          <div class="co-icon">🎁</div>
+          <div class="co-text">
+            <h4>Get Your Free Trial Link</h4>
+            <p>GoHighLevel — 14 days free, no card required</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Open To</h3>
+      <p class="form-sub">Here is exactly what I am currently available for — reach out if any of these align with your needs.</p>
+      <div class="open-to">
+        <div class="open-item">
+          <div class="oi-dot"></div>
+          <p><strong>Affiliate & Referral Partnerships</strong>SaaS, marketing technology, and business productivity platforms seeking a commercially credible affiliate partner.</p>
+        </div>
+        <div class="open-item">
+          <div class="oi-dot"></div>
+          <p><strong>Marketing Technology Consultations</strong>Business owners and agency leaders seeking an honest, independent audit and recommendation for their tech stack.</p>
+        </div>
+        <div class="open-item">
+          <div class="oi-dot"></div>
+          <p><strong>Strategic Advisory Engagements</strong>Organisations seeking an experienced account management professional for consulting, QBRs, or growth strategy.</p>
+        </div>
+        <div class="open-item">
+          <div class="oi-dot"></div>
+          <p><strong>Speaking & Collaborations</strong>Podcasts, panels, LinkedIn Lives, and content collaborations focused on business growth, automation, and technology.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EMK.</div>
+  <div class="footer-note">© 2026 Ella Moraa Kombo · Account Management Executive & Affiliate Partner</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#servic
